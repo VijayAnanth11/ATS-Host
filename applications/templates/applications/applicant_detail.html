@@ -1,0 +1,320 @@
+{% extends 'applications/base.html' %}
+{% block title %}{{ applicant.full_name }} - ATS{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'applications:dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ applicant.full_name }}</li>
+  </ol>
+</nav>
+
+<div class="row">
+  <!-- Main Content -->
+  <div class="col-lg-8">
+    <!-- Applicant Info Card -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="flex-grow-1">
+            <h3 class="mb-1">
+              <i class="bi bi-person-circle me-2"></i>{{ applicant.full_name }}
+            </h3>
+            <p class="mb-0 opacity-75 small">{{ applicant.email }}</p>
+          </div>
+          <div>
+            {% if applicant.status == 'new' %}
+              <span class="badge bg-info fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% elif applicant.status == 'reviewed' %}
+              <span class="badge bg-primary fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% elif applicant.status == 'shortlisted' %}
+              <span class="badge bg-success fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% elif applicant.status == 'interview' %}
+              <span class="badge bg-warning text-dark fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% elif applicant.status == 'rejected' %}
+              <span class="badge bg-danger fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% else %}
+              <span class="badge bg-secondary fs-6 px-3 py-2">{{ applicant.get_status_display }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <!-- Contact Information -->
+          <div class="col-12">
+            <h5 class="fw-semibold mb-3 border-bottom pb-2">
+              <i class="bi bi-person-lines-fill me-2 text-primary"></i>Contact Information
+            </h5>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Email Address</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-envelope me-2 text-primary fs-5"></i>
+                <a href="mailto:{{ applicant.email }}" class="text-decoration-none fw-medium">{{ applicant.email }}</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Phone Number</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-telephone me-2 text-primary fs-5"></i>
+                {% if applicant.phone %}
+                  <a href="tel:{{ applicant.phone }}" class="text-decoration-none fw-medium">{{ applicant.phone }}</a>
+                {% else %}
+                  <span class="text-muted">Not provided</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional Information -->
+          <div class="col-12">
+            <h5 class="fw-semibold mb-3 border-bottom pb-2 mt-4">
+              <i class="bi bi-briefcase-fill me-2 text-primary"></i>Professional Information
+            </h5>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Applied Role</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-briefcase me-2 text-primary fs-5"></i>
+                {% if applicant.applied_role %}
+                  <span class="badge bg-secondary fs-6">{{ applicant.applied_role }}</span>
+                {% else %}
+                  <span class="text-muted">Not specified</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Experience</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-calendar-check me-2 text-primary fs-5"></i>
+                <span class="fw-semibold">{{ applicant.experience }} year{{ applicant.experience|pluralize }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="col-12">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Skills & Technologies</label>
+              <div class="mt-2">
+                {% if applicant.skills %}
+                  {% for skill in applicant.skills_list %}
+                    <span class="skill-badge">{{ skill }}</span>
+                  {% endfor %}
+                {% else %}
+                  <span class="text-muted">No skills listed</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          {% if applicant.notes %}
+          <div class="col-12">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Additional Notes</label>
+              <div class="mt-2 p-3 bg-light rounded border">
+                {{ applicant.notes|linebreaks }}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Resume -->
+          <div class="col-12">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Resume</label>
+              <div class="mt-2">
+                {% if applicant.resume %}
+                  <div class="d-flex gap-2 flex-wrap">
+                    <a href="{{ applicant.resume.url }}" target="_blank" class="btn btn-primary btn-lg">
+                      <i class="bi bi-file-pdf me-2"></i>View / Download Resume
+                    </a>
+                    <a href="{{ applicant.resume.url }}" download class="btn btn-outline-primary btn-lg">
+                      <i class="bi bi-download me-2"></i>Download PDF
+                    </a>
+                  </div>
+                  <small class="text-muted d-block mt-2">
+                    <i class="bi bi-info-circle me-1"></i>Click to open resume in a new tab for review
+                  </small>
+                {% else %}
+                  <span class="text-muted">No resume uploaded</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Timestamps -->
+          <div class="col-12">
+            <h5 class="fw-semibold mb-3 border-bottom pb-2 mt-4">
+              <i class="bi bi-clock-history me-2 text-primary"></i>Timeline
+            </h5>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Applied On</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-calendar me-2 text-primary fs-5"></i>
+                <span class="fw-medium">{{ applicant.created_at|date:"F d, Y" }}</span>
+                <small class="text-muted ms-2">at {{ applicant.created_at|date:"g:i A" }}</small>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="text-muted small text-uppercase fw-bold d-block mb-2">Last Updated</label>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-clock me-2 text-primary fs-5"></i>
+                <span class="fw-medium">{{ applicant.updated_at|date:"F d, Y" }}</span>
+                <small class="text-muted ms-2">at {{ applicant.updated_at|date:"g:i A" }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-lg-4">
+    <!-- Status Update Card -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-white">
+        <h5 class="mb-0 fw-semibold">
+          <i class="bi bi-flag me-2 text-primary"></i>Update Status
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <p class="small text-muted mb-2">
+            <i class="bi bi-info-circle me-1"></i>Current status: <strong>{{ applicant.get_status_display }}</strong>
+          </p>
+        </div>
+        <form action="{% url 'applications:update_status' applicant.pk %}" method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="status" class="form-label">Change Status To</label>
+            <select name="status" id="status" class="form-select" aria-label="Select status">
+              {% for key,label in status_choices %}
+                <option value="{{ key }}" {% if applicant.status == key %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <small class="form-text text-muted">
+              Status workflow: New → Reviewed → Shortlisted → Interview → Rejected
+            </small>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-check-circle me-2"></i>Update Status
+          </button>
+        </form>
+        
+        <!-- Quick Status Buttons -->
+        <div class="mt-3 pt-3 border-top">
+          <p class="small text-muted mb-2">Quick Actions:</p>
+          <div class="d-grid gap-2">
+            {% if applicant.status != 'reviewed' %}
+            <form action="{% url 'applications:update_status' applicant.pk %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="reviewed">
+              <button type="submit" class="btn btn-sm btn-outline-primary w-100">
+                <i class="bi bi-eye me-1"></i>Mark as Reviewed
+              </button>
+            </form>
+            {% endif %}
+            {% if applicant.status != 'shortlisted' %}
+            <form action="{% url 'applications:update_status' applicant.pk %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="shortlisted">
+              <button type="submit" class="btn btn-sm btn-outline-success w-100">
+                <i class="bi bi-star me-1"></i>Shortlist
+              </button>
+            </form>
+            {% endif %}
+            {% if applicant.status != 'interview' %}
+            <form action="{% url 'applications:update_status' applicant.pk %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="interview">
+              <button type="submit" class="btn btn-sm btn-outline-warning w-100">
+                <i class="bi bi-calendar-check me-1"></i>Schedule Interview
+              </button>
+            </form>
+            {% endif %}
+            {% if applicant.status != 'rejected' %}
+            <form action="{% url 'applications:update_status' applicant.pk %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="rejected">
+              <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                <i class="bi bi-x-circle me-1"></i>Reject
+              </button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-white">
+        <h5 class="mb-0 fw-semibold">
+          <i class="bi bi-lightning-charge me-2 text-primary"></i>Quick Actions
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="d-grid gap-2">
+          <a href="{% url 'applications:dashboard' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+          </a>
+          <a href="mailto:{{ applicant.email }}?subject=Application Update" class="btn btn-outline-primary">
+            <i class="bi bi-envelope me-2"></i>Send Email
+          </a>
+          {% if applicant.phone %}
+          <a href="tel:{{ applicant.phone }}" class="btn btn-outline-success">
+            <i class="bi bi-telephone me-2"></i>Call Applicant
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Summary -->
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white">
+        <h5 class="mb-0 fw-semibold">
+          <i class="bi bi-info-circle me-2 text-primary"></i>Summary
+        </h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>
+            <strong>Application ID:</strong> #{{ applicant.pk }}
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>
+            <strong>Resume:</strong> {% if applicant.resume %}Uploaded{% else %}Not available{% endif %}
+          </li>
+          <li class="mb-0">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>
+            <strong>Skills:</strong> {{ applicant.skills_list|length }} listed
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

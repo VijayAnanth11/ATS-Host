@@ -1,0 +1,207 @@
+{% extends 'applications/base.html' %}
+{% load static %}
+
+{% block title %}Apply for a Position - ATS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9 col-xl-8">
+    <!-- Application Form Card -->
+    <div class="card shadow-sm border-0">
+      <div class="card-header">
+        <div class="d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h2 class="card-title mb-1">
+              <i class="bi bi-file-earmark-person me-2"></i>Job Application Form
+            </h2>
+            <p class="mb-0 opacity-75 small">Fill out the form below to submit your application. All fields marked with <span class="text-danger">*</span> are required.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+          {% csrf_token %}
+          
+          <div class="row g-4">
+            <!-- Full Name -->
+            <div class="col-md-6">
+              <label for="{{ form.full_name.id_for_label }}" class="form-label">
+                <i class="bi bi-person me-1"></i>Full Name <span class="text-danger">*</span>
+              </label>
+              {{ form.full_name }}
+              {% if form.full_name.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.full_name.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">Enter your full legal name</div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <label for="{{ form.email.id_for_label }}" class="form-label">
+                <i class="bi bi-envelope me-1"></i>Email Address <span class="text-danger">*</span>
+              </label>
+              {{ form.email }}
+              {% if form.email.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.email.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">We'll use this to contact you</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <label for="{{ form.phone.id_for_label }}" class="form-label">
+                <i class="bi bi-telephone me-1"></i>Phone Number
+              </label>
+              {{ form.phone }}
+              {% if form.phone.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.phone.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">Include country code (e.g., +94771234567)</div>
+            </div>
+
+            <!-- Applied Role -->
+            <div class="col-md-6">
+              <label for="{{ form.applied_role.id_for_label }}" class="form-label">
+                <i class="bi bi-briefcase me-1"></i>Position Applied For
+              </label>
+              {{ form.applied_role }}
+              {% if form.applied_role.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.applied_role.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">The role you're applying for</div>
+            </div>
+
+            <!-- Experience -->
+            <div class="col-md-6">
+              <label for="{{ form.experience.id_for_label }}" class="form-label">
+                <i class="bi bi-calendar-check me-1"></i>Years of Experience
+              </label>
+              {{ form.experience }}
+              {% if form.experience.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.experience.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">Total years of professional experience</div>
+            </div>
+
+            <!-- Resume -->
+            <div class="col-md-6">
+              <label for="{{ form.resume.id_for_label }}" class="form-label">
+                <i class="bi bi-file-pdf me-1"></i>Resume (PDF only) <span class="text-danger">*</span>
+              </label>
+              {{ form.resume }}
+              {% if form.resume.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.resume.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>Maximum file size: 5MB. PDF format only.
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="col-12">
+              <label for="{{ form.skills.id_for_label }}" class="form-label">
+                <i class="bi bi-tags me-1"></i>Skills & Technologies
+              </label>
+              {{ form.skills }}
+              {% if form.skills.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.skills.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">
+                <i class="bi bi-lightbulb me-1"></i>Enter skills separated by commas (e.g., Python, Django, JavaScript, React)
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="col-12">
+              <label for="{{ form.notes.id_for_label }}" class="form-label">
+                <i class="bi bi-card-text me-1"></i>Additional Notes
+              </label>
+              {{ form.notes }}
+              {% if form.notes.errors %}
+                <div class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-circle me-1"></i>{{ form.notes.errors.0 }}
+                </div>
+              {% endif %}
+              <div class="form-text">Any additional information you would like to share with us</div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="mt-5 pt-4 border-top">
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a href="/" class="btn btn-outline-secondary me-md-2">
+                <i class="bi bi-x-circle me-2"></i>Cancel
+              </a>
+              <button type="submit" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-send me-2"></i>Submit Application
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Help Card -->
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body">
+        <h6 class="fw-semibold mb-3">
+          <i class="bi bi-question-circle me-2 text-primary"></i>Need Help?
+        </h6>
+        <p class="small text-muted mb-0">
+          If you encounter any issues while submitting your application, please contact our support team. 
+          Make sure all required fields are filled and your resume is in PDF format.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Enhanced form validation
+  (function() {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(function(form) {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+
+  // File input styling
+  document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.querySelector('input[type="file"]');
+    if (fileInput) {
+      fileInput.addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name;
+        if (fileName) {
+          const label = fileInput.nextElementSibling;
+          if (label && label.classList.contains('form-text')) {
+            label.innerHTML = '<i class="bi bi-check-circle-fill text-success me-1"></i>Selected: ' + fileName;
+          }
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}
